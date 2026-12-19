@@ -670,6 +670,70 @@ button:disabled {
 
 /*
 |--------------------------------------------------------------------------
+| PERFILES DE AUTORIZACIÓN (CASILLAS)
+|--------------------------------------------------------------------------
+|
+| Lista de casillas para asignar perfiles al usuario. Cada perfil es una
+| fila: la casilla a la izquierda y su nombre a la derecha.
+|
+| La regla ".form-group input" (ancho 100 % y alto mínimo) está pensada
+| para campos de texto. Aquí se anula solo para estas casillas; por eso los
+| selectores incluyen ".form-group" (así tienen prioridad sobre esa regla).
+|
+*/
+
+.profiles-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.form-group .profile-checkbox-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #eaecf0;
+  border-radius: 8px;
+  background: #f9fafb;
+  cursor: pointer;
+}
+
+.form-group .profile-checkbox-item:hover {
+  background: #f2f4f7;
+}
+
+.form-group .profile-checkbox-item input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  accent-color: #17365d;
+  cursor: pointer;
+}
+
+.profile-checkbox-item span {
+  color: #344054;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.profile-checkbox-item small {
+  color: #667085;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+/*
+|--------------------------------------------------------------------------
 | ACCIONES DEL FORMULARIO
 |--------------------------------------------------------------------------
 */

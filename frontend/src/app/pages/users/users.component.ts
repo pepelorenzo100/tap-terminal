@@ -290,7 +290,9 @@ export class UsersComponent implements OnInit {
       return;
     }
 
-    // El archivo es válido.
+    // El archivo es válido: se guarda y se borra cualquier aviso de error
+    // anterior (por ejemplo, el de un archivo que sí superaba los 2 MB).
+    this.clearMessage();
     this.selectedFile = file;
     this.selectedFileName = file.name;
   }
@@ -742,6 +744,18 @@ export class UsersComponent implements OnInit {
     }));
 
     const worksheet = XLSX.utils.json_to_sheet(rows);
+
+    // Ancho de cada columna (en caracteres) para que el texto no se corte
+    // al abrir el archivo en Excel. Mismo orden que las columnas de 'rows'.
+    worksheet['!cols'] = [
+      { wch: 14 }, // Código
+      { wch: 38 }, // Usuario
+      { wch: 24 }, // Nombre
+      { wch: 16 }, // Teléfono
+      { wch: 42 }, // Perfiles
+      { wch: 26 }, // Códigos de perfil
+      { wch: 20 }  // Fecha de creación
+    ];
     const workbook = XLSX.utils.book_new();
 
     XLSX.utils.book_append_sheet(workbook, worksheet, 'Usuarios');
