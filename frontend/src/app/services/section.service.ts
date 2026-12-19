@@ -38,6 +38,8 @@ import {
   throwError
 } from 'rxjs';
 
+import { environment } from '../../environments/environment';
+
 
 /**
  * ============================================================
@@ -96,7 +98,7 @@ export class SectionService {
    */
 
   private readonly apiUrl =
-    'http://127.0.0.1:8000/api';
+    environment.apiUrl;
 
 
   /**
@@ -156,7 +158,7 @@ export class SectionService {
       message =
         'No fue posible conectarse con Laravel. ' +
         'Verifica que el backend esté ejecutándose en ' +
-        'http://127.0.0.1:8000';
+        environment.backendUrl;
 
     } else {
 

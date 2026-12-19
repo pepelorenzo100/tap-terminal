@@ -48,6 +48,8 @@ import {
   Section
 } from '../models/auth';
 
+import { environment } from '../../environments/environment';
+
 
 /**
  * ============================================================
@@ -107,7 +109,7 @@ export class AccessProfileService {
    */
 
   private readonly apiUrl =
-    'http://127.0.0.1:8000/api/access-profiles';
+    `${environment.apiUrl}/access-profiles`;
 
 
   /**
@@ -265,7 +267,7 @@ export class AccessProfileService {
       message =
         'No fue posible conectarse con Laravel. ' +
         'Verifica que el backend esté ejecutándose en ' +
-        'http://127.0.0.1:8000';
+        environment.backendUrl;
 
     } else {
 

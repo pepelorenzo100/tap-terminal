@@ -1,171 +1,124 @@
 /**
  * ============================================================
- * TAP TERMINAL
- * PRUEBAS UNITARIAS DEL DASHBOARD
+ * TAP TERMINAL - PRUEBAS DEL DASHBOARD
  * ============================================================
  *
  * Archivo:
- * dashboard.component.spec.ts
+ *     frontend/src/app/pages/dashboard/dashboard.component.spec.ts
  *
- * Responsabilidad:
+ * Qué prueba:
+ *     1. Que el componente se cree.
+ *     2. Que muestre el encabezado "TAP Terminal".
+ *     3. Que muestre las tarjetas de las secciones permitidas.
+ *     4. Que OCULTE las tarjetas de las secciones no permitidas.
+ *     5. Que "Mi perfil" siempre aparezca.
+ *     6. Que consulte /api/me si todavía no hay secciones cargadas.
  *
- * Verificar que:
- *
- * 1. DashboardComponent pueda crearse.
- * 2. Se muestre el encabezado de TAP Terminal.
- * 3. Exista el enlace hacia Productos.
- * 4. Exista el enlace hacia Usuarios.
- *
+ * Por qué se usa un AuthService falso:
+ *     El Dashboard solo necesita saber qué secciones tiene el usuario.
+ *     Con un servicio falso controlamos esa lista sin llamar al backend.
  * ============================================================
  */
 
-import {
-  ComponentFixture,
-  TestBed
-} from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
 
-import {
-  provideRouter
-} from '@angular/router';
-
-import {
-  DashboardComponent
-} from './dashboard.component';
-
-
-/**
- * ============================================================
- * SUITE DE PRUEBAS
- * ============================================================
- */
+import { AuthService } from '../../services/auth.service';
+import { DashboardComponent } from './dashboard.component';
 
 describe('DashboardComponent', () => {
-
   let component: DashboardComponent;
+  let fixture: ComponentFixture<DashboardComponent>;
+  let auth: jasmine.SpyObj<AuthService>;
 
-  let fixture:
-    ComponentFixture<DashboardComponent>;
-
+  /** Convierte códigos ('SEC-USERS') en la lista de secciones del servicio. */
+  const sections = (...codes: string[]) =>
+    codes.map((code) => ({ code })) as never;
 
   /**
-   * ==========================================================
-   * CONFIGURACIÓN
-   * ==========================================================
+   * Crea el Dashboard para un usuario con las secciones indicadas.
+   * Se llama dentro de cada prueba para poder cambiar los permisos.
    */
+  const setup = async (userSections: never, token: string | null = 'token') => {
+    auth = jasmine.createSpyObj<AuthService>('AuthService', [
+      'getSections',
+      'getToken',
+      'me'
+    ]);
 
-  beforeEach(async () => {
+    auth.getSections.and.returnValue(userSections);
+    auth.getToken.and.returnValue(token);
+
+    // /api/me responde bien (el contenido no importa para estas pruebas).
+    auth.me.and.returnValue(
+      of(undefined) as unknown as ReturnType<AuthService['me']>
+    );
 
     await TestBed.configureTestingModule({
-
-      imports: [
-        DashboardComponent
-      ],
-
-      providers: [
-        provideRouter([])
-      ]
-
+      imports: [DashboardComponent],
+      providers: [provideRouter([]), { provide: AuthService, useValue: auth }]
     }).compileComponents();
 
-
-    fixture =
-      TestBed.createComponent(
-        DashboardComponent
-      );
-
-    component =
-      fixture.componentInstance;
-
+    fixture = TestBed.createComponent(DashboardComponent);
+    component = fixture.componentInstance;
     fixture.detectChanges();
+  };
 
+  /** Busca un enlace del Dashboard por su dirección. */
+  const link = (href: string) =>
+    (fixture.nativeElement as HTMLElement).querySelector(`a[href="${href}"]`);
+
+  it('should create', async () => {
+    await setup(sections('SEC-PRODUCTS'));
+
+    expect(component).toBeTruthy();
   });
 
+  it('should display TAP Terminal heading', async () => {
+    await setup(sections('SEC-PRODUCTS'));
 
-  /**
-   * ==========================================================
-   * PRUEBA 1
-   * ==========================================================
-   */
+    const heading = (fixture.nativeElement as HTMLElement).querySelector('h1');
 
-  it('should create', () => {
-
-    expect(
-      component
-    ).toBeTruthy();
-
+    expect(heading?.textContent).toContain('TAP Terminal');
   });
 
+  it('should contain the products link when the user has SEC-PRODUCTS', async () => {
+    await setup(sections('SEC-PRODUCTS', 'SEC-USERS'));
 
-  /**
-   * ==========================================================
-   * PRUEBA 2
-   * ==========================================================
-   *
-   * Verifica el encabezado principal.
-   */
-
-  it('should display TAP Terminal heading', () => {
-
-    const compiled =
-      fixture.nativeElement as HTMLElement;
-
-    const heading =
-      compiled.querySelector('h1');
-
-    expect(
-      heading?.textContent
-    ).toContain('TAP Terminal');
-
+    expect(link('/products')).toBeTruthy();
   });
 
+  it('should contain the users link when the user has SEC-USERS', async () => {
+    await setup(sections('SEC-PRODUCTS', 'SEC-USERS'));
 
-  /**
-   * ==========================================================
-   * PRUEBA 3
-   * ==========================================================
-   *
-   * Verifica el acceso a Productos.
-   */
-
-  it('should contain the products link', () => {
-
-    const compiled =
-      fixture.nativeElement as HTMLElement;
-
-    const productsLink =
-      compiled.querySelector(
-        'a[href="/products"]'
-      );
-
-    expect(
-      productsLink
-    ).toBeTruthy();
-
+    expect(link('/users')).toBeTruthy();
   });
 
+  it('should hide the products link when the user lacks SEC-PRODUCTS', async () => {
+    await setup(sections('SEC-USERS'));
 
-  /**
-   * ==========================================================
-   * PRUEBA 4
-   * ==========================================================
-   *
-   * Verifica el acceso a Usuarios.
-   */
-
-  it('should contain the users link', () => {
-
-    const compiled =
-      fixture.nativeElement as HTMLElement;
-
-    const usersLink =
-      compiled.querySelector(
-        'a[href="/users"]'
-      );
-
-    expect(
-      usersLink
-    ).toBeTruthy();
-
+    expect(link('/products')).toBeNull();
+    expect(link('/users')).toBeTruthy();
   });
 
+  it('should hide the users and profiles links when the user lacks them', async () => {
+    await setup(sections('SEC-PRODUCTS'));
+
+    expect(link('/users')).toBeNull();
+    expect(link('/profiles')).toBeNull();
+  });
+
+  it('should always show the personal profile link', async () => {
+    await setup(sections('SEC-PRODUCTS'));
+
+    expect(link('/profile')).toBeTruthy();
+  });
+
+  it('should request /api/me when there are no sections but there is a session', async () => {
+    await setup([] as never);
+
+    // Al crear el componente ya se pidió /api/me una vez.
+    expect(auth.me).toHaveBeenCalledTimes(1);
+  });
 });

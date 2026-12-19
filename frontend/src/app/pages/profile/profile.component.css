@@ -460,6 +460,339 @@
 
 
 /* ==========================================================================
+   ENCABEZADO: ETIQUETA SUPERIOR
+   ========================================================================== */
+
+.profile-eyebrow {
+  display: inline-block;
+  margin-bottom: 6px;
+
+  color: #2563eb;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+
+/* ==========================================================================
+   INFORMACIÓN DE LA CUENTA (FOTO + DATOS)
+   ========================================================================== */
+
+.profile-account-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.profile-avatar-container {
+  flex: none;
+}
+
+/* Foto de perfil: círculo de 96 px */
+.profile-avatar {
+  display: block;
+  width: 96px;
+  height: 96px;
+
+  border: 3px solid #e5e7eb;
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+/* Cuando no hay foto: círculo con la inicial del nombre */
+.profile-avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #17365d;
+  color: #ffffff;
+
+  font-size: 38px;
+  font-weight: 700;
+}
+
+.profile-account-info {
+  min-width: 0;
+}
+
+.section-label {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #6b7280;
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.profile-user-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-top: 10px;
+  padding: 4px 12px;
+
+  border-radius: 999px;
+
+  background: #eff6ff;
+  color: #1e40af;
+
+  font-size: 12px;
+}
+
+.profile-user-phone {
+  margin-top: 8px;
+
+  color: #374151;
+
+  font-size: 14px;
+}
+
+
+/* ==========================================================================
+   ENCABEZADO DE CADA SECCIÓN DEL FORMULARIO
+   ========================================================================== */
+
+.form-section-header {
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.form-section-header h3 {
+  margin: 0 0 4px;
+  padding: 0;
+
+  border: 0;
+}
+
+.form-section-header p {
+  margin: 0;
+
+  color: #6b7280;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+
+/* ==========================================================================
+   REJILLA DE CAMPOS (2 COLUMNAS)
+   ========================================================================== */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+}
+
+/* Campo que ocupa las dos columnas */
+.form-group-wide,
+.form-group-full {
+  grid-column: 1 / -1;
+}
+
+.field-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.character-count {
+  margin-top: 6px;
+
+  color: #6b7280;
+
+  font-size: 12px;
+}
+
+
+/* ==========================================================================
+   BARRA DE ACCIONES (GUARDAR / ELIMINAR)
+   ========================================================================== */
+
+.profile-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  margin-top: 28px;
+  padding-top: 24px;
+
+  border-top: 1px solid #e5e7eb;
+}
+
+.actions-description strong {
+  display: block;
+
+  color: #111827;
+
+  font-size: 14px;
+}
+
+.actions-description span {
+  color: #6b7280;
+
+  font-size: 13px;
+}
+
+.actions-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.actions-buttons button {
+  min-height: 42px;
+
+  padding: 9px 18px;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease,
+    opacity 0.15s ease;
+}
+
+.actions-buttons button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.actions-buttons button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.18);
+  outline-offset: 2px;
+}
+
+.actions-buttons button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+
+/* ==========================================================================
+   INDICADORES DE CARGA
+   ========================================================================== */
+
+.loading-card h2 {
+  margin: 0 0 4px;
+
+  font-size: 18px;
+}
+
+.loading-spinner,
+.button-spinner {
+  border-radius: 50%;
+
+  animation: profile-spin 0.8s linear infinite;
+}
+
+.loading-spinner {
+  width: 36px;
+  height: 36px;
+
+  margin-right: 16px;
+
+  border: 3px solid #e5e7eb;
+  border-top-color: #2563eb;
+}
+
+.button-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+
+  margin-right: 8px;
+
+  vertical-align: -2px;
+
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-top-color: #ffffff;
+}
+
+.btn-danger .button-spinner {
+  border-color: rgba(185, 28, 28, 0.3);
+  border-top-color: #b91c1c;
+}
+
+@keyframes profile-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Icono redondo de los mensajes (✓, !, i) */
+.message-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+
+  width: 22px;
+  height: 22px;
+
+  border-radius: 50%;
+
+  background: rgba(0, 0, 0, 0.08);
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+
+/* ==========================================================================
+   AJUSTES RESPONSIVOS DE LOS ELEMENTOS ANTERIORES
+   ========================================================================== */
+
+@media (max-width: 768px) {
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-account-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .profile-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions-buttons {
+    flex-direction: column;
+  }
+
+  .actions-buttons button {
+    width: 100%;
+  }
+
+}
+
+
+/* ==========================================================================
    RESPONSIVE - TABLET
    ========================================================================== */
 

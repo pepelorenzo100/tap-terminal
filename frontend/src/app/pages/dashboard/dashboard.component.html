@@ -1,15 +1,13 @@
 <!--
   ============================================================
-  TAP TERMINAL
-  DASHBOARD
+  TAP TERMINAL - DASHBOARD
   ============================================================
 
   Pantalla principal del sistema.
 
-  Desde aquí el usuario puede acceder rápidamente a:
-
-      Productos
-      Usuarios
+  Las tarjetas (visibleCards) las calcula dashboard.component.ts
+  según las secciones del usuario: si no tiene una sección, su
+  tarjeta no aparece.
 
   La navegación utiliza Angular Router.
   ============================================================
@@ -17,10 +15,7 @@
 
 <section class="dashboard">
 
-  <!-- ========================================================
-       ENCABEZADO
-       ======================================================== -->
-
+  <!-- ENCABEZADO -->
   <header class="dashboard-header">
 
     <h1>
@@ -34,58 +29,31 @@
   </header>
 
 
-  <!-- ========================================================
-       ACCESOS PRINCIPALES
-       ======================================================== -->
-
+  <!-- ACCESOS PRINCIPALES (solo las secciones permitidas) -->
   <section class="dashboard-cards">
 
-    <!-- ======================================================
-         PRODUCTOS
-         ====================================================== -->
+    @for (card of visibleCards; track card.route) {
 
-    <a
-      routerLink="/products"
-      class="dashboard-card"
-    >
+      <a
+        [routerLink]="card.route"
+        class="dashboard-card"
+      >
 
-      <h2>
-        Productos
-      </h2>
+        <h2>
+          {{ card.title }}
+        </h2>
 
-      <p>
-        Administrar productos registrados en el sistema.
-      </p>
+        <p>
+          {{ card.description }}
+        </p>
 
-      <span>
-        Ir a productos →
-      </span>
+        <span>
+          {{ card.linkText }}
+        </span>
 
-    </a>
+      </a>
 
-
-    <!-- ======================================================
-         USUARIOS
-         ====================================================== -->
-
-    <a
-      routerLink="/users"
-      class="dashboard-card"
-    >
-
-      <h2>
-        Usuarios
-      </h2>
-
-      <p>
-        Administrar los usuarios registrados en el sistema.
-      </p>
-
-      <span>
-        Ir a usuarios →
-      </span>
-
-    </a>
+    }
 
   </section>
 

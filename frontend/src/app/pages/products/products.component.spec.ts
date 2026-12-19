@@ -87,6 +87,8 @@ import {
   ProductService
 } from '../../services/product.service';
 
+import { environment } from '../../../environments/environment';
+
 
 /**
  * ============================================================
@@ -282,7 +284,7 @@ describe('ProductsComponent', () => {
 
     const request =
       httpTesting.expectOne(
-        'http://127.0.0.1:8000/api/products'
+        `${environment.apiUrl}/products`
       );
 
 

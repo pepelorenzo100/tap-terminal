@@ -42,7 +42,7 @@
 |--------------------------------------------------------------------------
 */
 
-import { CommonModule } from '@angular/common';
+import { CommonModule, formatDate } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
@@ -58,6 +58,12 @@ import * as XLSX from 'xlsx';
 import jsPDF from 'jspdf';
 
 import autoTable from 'jspdf-autotable';
+
+/**
+ * Formato de fecha que pide el examen: DD/MM/YYYY HH:MM.
+ * Ejemplo: 19/12/2026 08:36
+ */
+const DATE_FORMAT = 'dd/MM/yyyy HH:mm';
 
 
 /*
@@ -769,9 +775,7 @@ export class ProductsComponent implements OnInit {
 
         'Fecha de creación':
           product.created_at
-            ? new Date(
-                product.created_at
-              ).toLocaleString('es-MX')
+            ? formatDate(product.created_at, DATE_FORMAT, 'en-US')
             : ''
       })
     );
@@ -884,7 +888,7 @@ export class ProductsComponent implements OnInit {
     doc.setFontSize(9);
 
     doc.text(
-      `Generado: ${new Date().toLocaleString('es-MX')}`,
+      `Generado: ${formatDate(new Date(), DATE_FORMAT, 'en-US')}`,
       14,
       33
     );
@@ -934,9 +938,7 @@ export class ProductsComponent implements OnInit {
           ).toFixed(2)}`,
 
           product.created_at
-            ? new Date(
-                product.created_at
-              ).toLocaleString('es-MX')
+            ? formatDate(product.created_at, DATE_FORMAT, 'en-US')
             : '—'
         ]
       );

@@ -90,6 +90,8 @@ import {
   AuthUser
 } from '../../models/auth';
 
+import { environment } from '../../../environments/environment';
+
 
 /*
 |--------------------------------------------------------------------------
@@ -430,7 +432,7 @@ export class ProfileComponent
     ) {
 
       return (
-        'http://127.0.0.1:8000/' +
+        environment.backendUrl + '/' +
         normalizedPath
       );
 
@@ -444,7 +446,7 @@ export class ProfileComponent
     */
 
     return (
-      'http://127.0.0.1:8000/storage/' +
+      environment.backendUrl + '/storage/' +
       normalizedPath
     );
 

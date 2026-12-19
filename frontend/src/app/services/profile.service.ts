@@ -43,6 +43,8 @@ import {
   Observable
 } from 'rxjs';
 
+import { environment } from '../../environments/environment';
+
 
 /*
 |--------------------------------------------------------------------------
@@ -161,7 +163,7 @@ export class ProfileService {
   |
   | Backend Laravel:
   |
-  |     http://127.0.0.1:8000
+  |     environment.backendUrl (src/environments/environment.ts)
   |
   | Endpoint:
   |
@@ -171,7 +173,7 @@ export class ProfileService {
   */
 
   private readonly apiUrl =
-    'http://127.0.0.1:8000/api/profile';
+    `${environment.apiUrl}/profile`;
 
 
   /*

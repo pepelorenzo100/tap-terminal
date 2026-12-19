@@ -982,14 +982,14 @@
               selectedProfile.sections.length > 0
             ) {
 
-              <div class="detail-sections">
+              <div class="detail-section-list">
 
                 @for (
                   section of selectedProfile.sections;
                   track section.id
                 ) {
 
-                  <div class="detail-section">
+                  <div class="detail-section-item">
 
                     <strong>
                       {{ section.name }}

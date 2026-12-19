@@ -46,6 +46,8 @@ import {
   ProductRequest
 } from '../models/product';
 
+import { environment } from '../../environments/environment';
+
 
 /**
  * ============================================================
@@ -66,7 +68,7 @@ export class ProductService {
    */
 
   private readonly apiUrl =
-    'http://127.0.0.1:8000/api/products';
+    `${environment.apiUrl}/products`;
 
 
   /**
@@ -257,7 +259,7 @@ export class ProductService {
       message =
         'No fue posible conectarse con Laravel. ' +
         'Verifica que el backend esté ejecutándose en ' +
-        'http://127.0.0.1:8000';
+        environment.backendUrl;
 
     }
 

@@ -90,6 +90,8 @@ import {
   Observable
 } from 'rxjs';
 
+import { environment } from '../../environments/environment';
+
 
 /*
 |--------------------------------------------------------------------------
@@ -323,13 +325,13 @@ export class UserService {
   |
   | Backend Laravel:
   |
-  |     http://127.0.0.1:8000
+  |     environment.backendUrl (src/environments/environment.ts)
   |
   |--------------------------------------------------------------------------
   */
 
   private readonly apiBaseUrl =
-    'http://127.0.0.1:8000';
+    environment.backendUrl;
 
 
   /*
