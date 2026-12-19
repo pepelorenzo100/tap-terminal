@@ -122,5 +122,17 @@ return [
         'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
+    /*
+    
+    |--------------------------------------------------------------------------
+    | URL DEL FRONTEND
+    |--------------------------------------------------------------------------
+    |
+    | Dirección de Angular. Se usa para armar el enlace del correo de
+    | recuperación de contraseña. Se lee aquí (y no en el controlador)
+    | porque env() deja de funcionar con "php artisan config:cache".
+    |
+    */
 
+    'frontend_url' => env('FRONTEND_URL', 'http://localhost:4200'),
 ];
