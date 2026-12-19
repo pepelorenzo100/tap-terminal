@@ -122,7 +122,12 @@ describe('sectionGuard', () => {
     // 1ª llamada a getSections: vacío. 2ª (después de /api/me): con la sección.
     auth.getSections.and.returnValues([] as never, sections('SEC-PRODUCTS'));
     auth.getToken.and.returnValue('token');
-    auth.me.and.returnValue(of({} as never));
+    
+    // /api/me responde bien: para esta prueba el contenido no importa,
+    // solo que la petición termine con éxito.
+    auth.me.and.returnValue(
+      of(undefined) as unknown as ReturnType<AuthService['me']>
+    );
 
     (run('SEC-PRODUCTS') as Observable<boolean | UrlTree>).subscribe((r) => {
       expect(r).toBeTrue();

@@ -1,231 +1,96 @@
 /**
  * ============================================================
- * TAP TERMINAL
- * PRUEBAS UNITARIAS DEL NAVBAR
+ * TAP TERMINAL - PRUEBAS DEL NAVBAR
  * ============================================================
  *
  * Archivo:
+ *     frontend/src/app/shared/navbar/navbar.component.spec.ts
  *
- *     src/app/shared/navbar/navbar.component.spec.ts
+ * Qué prueba:
+ *     1. Que el componente se cree.
+ *     2. Que se muestre el enlace de Productos.
+ *     3. Que se muestre el enlace de Usuarios.
+ *     4. Que se muestre el botón de cerrar sesión.
+ *     5. Que reconozca el estado autenticado.
  *
- * Responsabilidad:
- *
- * Verificar:
- *
- *     1. Creación del componente.
- *     2. Enlace de Productos.
- *     3. Enlace de Usuarios.
- *     4. Botón de cerrar sesión.
- *     5. Estado autenticado del menú.
- *
+ * Por qué se usa un servicio falso (mock):
+ *     El navbar solo necesita saber si hay sesión y qué secciones puede
+ *     ver el usuario. En vez del AuthService real (que llama a la API),
+ *     usamos un objeto sencillo con las respuestas que queremos.
+ *     El AuthService real se prueba por separado.
  * ============================================================
  */
 
-import {
-  ComponentFixture,
-  TestBed
-} from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
-import {
-  provideRouter
-} from '@angular/router';
-
-import {
-  AuthService
-} from '../../services/auth.service';
-
-import {
-  NavbarComponent
-} from './navbar.component';
-
+import { AuthService } from '../../services/auth.service';
+import { NavbarComponent } from './navbar.component';
 
 describe('NavbarComponent', () => {
-
-  let component:
-    NavbarComponent;
-
-  let fixture:
-    ComponentFixture<NavbarComponent>;
-
+  let component: NavbarComponent;
+  let fixture: ComponentFixture<NavbarComponent>;
 
   /**
-   * ==========================================================
-   * SERVICIO FALSO PARA LA PRUEBA
-   * ==========================================================
-   *
-   * No utilizamos el AuthService real porque este componente
-   * solamente necesita conocer si existe una sesión.
-   *
-   * El comportamiento real de AuthService se prueba
-   * independientemente.
+   * AuthService falso.
+   *   - isAuthenticated: simula que hay una sesión iniciada.
+   *   - hasSection:      simula que el usuario tiene TODAS las secciones
+   *                      (así el menú muestra todos los enlaces).
+   *   - logout / clearToken: espías para poder comprobar si se llaman.
    */
-
   const authServiceMock = {
-
-    isAuthenticated:
-      () => true,
-
-    logout:
-      jasmine.createSpy('logout'),
-
-    clearToken:
-      jasmine.createSpy('clearToken')
-
+    isAuthenticated: () => true,
+    hasSection: (_sectionCode: string) => true,
+    logout: jasmine.createSpy('logout'),
+    clearToken: jasmine.createSpy('clearToken')
   };
 
-
-  /**
-   * ==========================================================
-   * CONFIGURACIÓN
-   * ==========================================================
-   */
-
+  /** Se ejecuta antes de CADA prueba: crea el navbar con el servicio falso. */
   beforeEach(async () => {
-
     await TestBed.configureTestingModule({
-
-      imports: [
-
-        NavbarComponent
-
-      ],
-
+      imports: [NavbarComponent],
       providers: [
-
         provideRouter([]),
-
-        {
-          provide: AuthService,
-
-          useValue: authServiceMock
-
-        }
-
+        { provide: AuthService, useValue: authServiceMock }
       ]
-
     }).compileComponents();
 
+    fixture = TestBed.createComponent(NavbarComponent);
+    component = fixture.componentInstance;
 
-    fixture =
-      TestBed.createComponent(
-        NavbarComponent
-      );
-
-    component =
-      fixture.componentInstance;
-
+    // Dibuja el navbar por primera vez.
     fixture.detectChanges();
-
   });
-
-
-  /**
-   * ==========================================================
-   * PRUEBA 1
-   * ==========================================================
-   */
 
   it('should create', () => {
-
-    expect(
-      component
-    ).toBeTruthy();
-
+    expect(component).toBeTruthy();
   });
-
-
-  /**
-   * ==========================================================
-   * PRUEBA 2
-   * ==========================================================
-   *
-   * El menú debe mostrar Productos cuando existe
-   * una sesión autenticada.
-   */
 
   it('should contain the products link', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
 
-    const compiled =
-      fixture.nativeElement as HTMLElement;
+    const productsLink = compiled.querySelector('a[routerLink="/products"]');
 
-    const productsLink =
-      compiled.querySelector(
-        'a[routerLink="/products"]'
-      );
-
-    expect(
-      productsLink
-    ).toBeTruthy();
-
+    expect(productsLink).toBeTruthy();
   });
-
-
-  /**
-   * ==========================================================
-   * PRUEBA 3
-   * ==========================================================
-   *
-   * El menú debe mostrar Usuarios cuando existe
-   * una sesión autenticada.
-   */
 
   it('should contain the users link', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
 
-    const compiled =
-      fixture.nativeElement as HTMLElement;
+    const usersLink = compiled.querySelector('a[routerLink="/users"]');
 
-    const usersLink =
-      compiled.querySelector(
-        'a[routerLink="/users"]'
-      );
-
-    expect(
-      usersLink
-    ).toBeTruthy();
-
+    expect(usersLink).toBeTruthy();
   });
-
-
-  /**
-   * ==========================================================
-   * PRUEBA 4
-   * ==========================================================
-   *
-   * El menú debe mostrar el botón de cerrar sesión.
-   */
 
   it('should contain the logout button', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
 
-    const compiled =
-      fixture.nativeElement as HTMLElement;
+    const logoutButton = compiled.querySelector('button.navbar-logout');
 
-    const logoutButton =
-      compiled.querySelector(
-        'button.navbar-logout'
-      );
-
-    expect(
-      logoutButton
-    ).toBeTruthy();
-
+    expect(logoutButton).toBeTruthy();
   });
-
-
-  /**
-   * ==========================================================
-   * PRUEBA 5
-   * ==========================================================
-   *
-   * Verifica que NavbarComponent reconozca la sesión
-   * simulada por el servicio de prueba.
-   */
 
   it('should detect authenticated state', () => {
-
-    expect(
-      component.isAuthenticated
-    ).toBeTrue();
-
+    expect(component.isAuthenticated).toBeTrue();
   });
-
 });
