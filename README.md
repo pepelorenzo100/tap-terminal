@@ -311,6 +311,8 @@ La carpeta `postman/` contiene la colección con ejemplos de petición y respues
 
 ---
 
+Archivo para importar en Postman: `postman/collections/TAP-Terminal-API.postman_collection.json`
+
 # 13. Pruebas automatizadas
 
 ## Backend (PHPUnit) — 38 pruebas
